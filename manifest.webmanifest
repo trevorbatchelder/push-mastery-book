@@ -4,12 +4,12 @@
  "id": ".",
  "start_url": ".",
  "lang": "en",
- "description": "An interactive, unofficial guide to Ableton Push 3 and Live 12 \u2014 a course, a playable pad grid, workflows and every control.",
+ "description": "An unofficial reference to Ableton Push 3: every control, the modes, the shortcuts and how to do things.",
  "display": "standalone",
  "orientation": "any",
  "categories": [
-  "education",
-  "music"
+  "music",
+  "utilities"
  ],
  "background_color": "#1e1e1e",
  "theme_color": "#1e1e1e",
@@ -27,20 +27,20 @@
  ],
  "shortcuts": [
   {
-   "name": "Learn",
-   "url": "./#learn"
-  },
-  {
-   "name": "Pads",
-   "url": "./#pads"
-  },
-  {
-   "name": "Workflows",
-   "url": "./#workflows"
-  },
-  {
    "name": "Controls",
    "url": "./#controls"
+  },
+  {
+   "name": "Modes",
+   "url": "./#modes"
+  },
+  {
+   "name": "Shortcuts",
+   "url": "./#shortcuts"
+  },
+  {
+   "name": "How do I",
+   "url": "./#howdoi"
   }
  ]
 }
