@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Push Mastery">
-<meta name="theme-color" content="#1e1e1e">
+<meta name="theme-color" content="#131313">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>/* fonts inlined for offline use — regenerate via pwa/inline_fonts.py --fetch */
@@ -12,8 +12,8 @@
 <style>
 /* The frame: Live's two themes, the type, the tab bar with its search box, and the scrolling page under it.
    Sized for an 11-inch iPad held sideways (1194 x 834); one column on a phone, with the tabs at the bottom. */
-:root{   /* Live Dark, the default: charcoal panels, grey text, Live's orange for what is selected */
-  --bg:#1e1e1e; --panel:#2b2b2b; --panel2:#363636; --ink:#dadada; --ink2:#b4b4b4; --mute:#8b8b8b; --rule:#3d3d3d;
+:root{   /* Dark, the default: the black of the hardware, white print, Live's orange for what is lit */
+  --bg:#131313; --panel:#1d1d1d; --panel2:#2a2a2a; --ink:#e6e6e6; --ink2:#b9b9b9; --mute:#878787; --rule:#313131;
   --rust:#ff9b3d; --gold:#f2d24a; --teal:#3fc6d6; --onacc:#151515; --padlit:#e9e9e9;
   --display:'Jost','Futura','Avenir Next','Century Gothic',sans-serif;
   --body:'Archivo','Helvetica Neue',Arial,sans-serif;
@@ -35,8 +35,8 @@ ul,ol{padding:0;list-style:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
 
 .book{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);box-sizing:border-box}
-.page{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
-.pg{padding:14px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));box-sizing:border-box}
+.page{flex:1;min-height:0;overflow:hidden}
+.pg{height:100%;padding:12px max(12px,env(safe-area-inset-right,0px)) 12px max(12px,env(safe-area-inset-left,0px));box-sizing:border-box}
 
 /* the tab bar: the mark (tap it for Dark or Light), four tabs, the search box */
 .bar{flex:none;position:relative;z-index:20;display:flex;align-items:center;gap:14px;height:var(--barh);background:var(--panel);border-bottom:1px solid var(--rule);
@@ -69,168 +69,192 @@ ul,ol{padding:0;list-style:none}
   .tabs button[aria-selected="true"]{border-top-color:var(--rust)}
   .search{flex:1;width:auto}
   .results{left:-46px;right:0;width:auto}
-  .pg{padding-top:10px}
+  .page{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .pg{height:auto;padding-top:10px}
 }
 
-/* The pages, after Live: charcoal panels, small bold labels, orange for what is selected or lit. */
+/* The pages, after the hardware: a matte black Push with white print, lit pads, and its display reading the answer.
+   One stage on every page: Push at one size on the left, a row of keys under it, the panel beside it. */
 
-/* small shared pieces: a readout like Push's display, chips, key labels */
-.ro{background:#0c0c0c;color:#eaeaea;border-radius:8px;padding:11px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:inset 0 0 0 1px #2c2c2c}
-.ro b{font-family:var(--display);font-weight:500;font-size:26px;line-height:1.1;color:#fff}
-.ro span{font-size:11px;color:#ff9b3d;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+/* small shared pieces: chips, key labels, a control's face on a small key */
 .chipsrow{display:flex;flex-wrap:wrap;gap:6px}
-.chip{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;min-width:44px;padding:0 13px;display:inline-grid;place-items:center;border:1px solid var(--rule);border-radius:6px;font-weight:700;font-size:14px;white-space:nowrap}
+.chip{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;min-width:44px;padding:0 13px;display:inline-grid;place-items:center;border:1px solid var(--rule);border-radius:8px;font-weight:700;font-size:14px;white-space:nowrap}
 .chip[aria-pressed="true"]{background:var(--rust);border-color:var(--rust);color:var(--onacc)}
 .keys{display:flex;flex-wrap:wrap;align-items:center;gap:4px 5px}
 .keys i{font-style:normal;font-size:12px;font-weight:800;color:var(--mute)}
 .k{font-weight:700;font-size:13px;line-height:1.2;padding:3px 7px;border-radius:5px;background:var(--panel2)}
-.k.held{background:var(--rust);color:var(--onacc)}
+.k.held{background:var(--ink);color:var(--bg)}
 svg.cap{display:block;width:34px;height:28px}
-svg.cap rect{fill:#2e2e2e;stroke:#4a4a4a;stroke-width:1.2}
-svg.cap .knob{fill:#262626;stroke:#8a8a8a;stroke-width:1.4}
-svg.cap .dot{fill:#bdbdbd}
+svg.cap rect{fill:#1b1b1b;stroke:#3a3a3a;stroke-width:1.2}
+svg.cap .knob{fill:#151515;stroke:#6a6a6a;stroke-width:1.4}
+svg.cap .dot{fill:#e4e4e4}
+svg.cap .pr{font-weight:600;fill:#e4e4e4}
 svg.cap .pr.sm{font-size:9.5px}
+svg.cap .pr.big{font-size:17px;font-weight:700}
 .flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--rust)}100%{box-shadow:0 0 0 3px transparent}}
 
-/* the diagram: Push as the hand finds it. The body stays dark in both themes, like the hardware. */
-.pushwrap{background:var(--panel);border-radius:12px;padding:8px;box-sizing:border-box;min-width:0;touch-action:manipulation}
+/* the stage. The panel takes what Push leaves once Push is as tall as the screen allows, and never less than 330px. */
+.stage{display:grid;gap:12px 14px;height:100%;box-sizing:border-box;min-height:0;
+  --pw:max(330px,calc(100vw - 38px - (100vh - var(--barh) - 106px)*1.2));--pw:max(330px,calc(100vw - 38px - (100dvh - var(--barh) - 106px - env(safe-area-inset-top,0px))*1.2));
+  grid-template-columns:minmax(0,1fr) var(--pw)}
+.left{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.strip{flex:1;min-height:0;display:flex;align-items:center}
+.strip>*{width:100%;box-sizing:border-box}
+.panel{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-sizing:border-box;background:var(--panel);border-radius:14px;padding:12px;
+  display:flex;flex-direction:column;gap:10px}
+
+/* the row of keys under Push: dark keys with white print in both themes, like the hardware */
+.keysrow,.steprow{display:flex;gap:6px;height:min(100%,66px)}
+.key{all:unset;cursor:pointer;box-sizing:border-box;flex:1 1 0;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 6px;text-align:center;
+  background:#1b1b1b;border:1px solid #343434;border-radius:9px;color:#ececec;font-weight:700;font-size:13px;line-height:1.12}
+.key[aria-pressed="true"]{background:#f4f4f4;border-color:#fff;color:#111}
+.key:disabled{opacity:.3;cursor:default}
+.key svg.cap rect{fill:none;stroke:none}
+.steprow{gap:10px}
+.arrow{flex:none;width:76px}
+.arrow svg.cap{width:44px;height:36px}
+.step{flex:1;min-width:0;display:flex;align-items:center;gap:14px;background:var(--panel);border-radius:10px;padding:4px 16px;font-size:17px;line-height:1.3}
+.step b{font:600 28px/1 var(--display);color:var(--rust)}
+.legendrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;font-size:14px}
+.legendrow p,.note{color:var(--ink2);font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend i{flex:none;width:22px;height:16px;border-radius:4px}
+
+/* the diagram: Push as the hand finds it. The body is black in both themes, like the hardware. */
+.pushwrap{flex:none;min-width:0;touch-action:manipulation}
 svg.push{display:block;width:100%;height:auto;aspect-ratio:6/5;cursor:pointer;-webkit-user-select:none;user-select:none}
-svg.push .body{fill:#171717;stroke:#333;stroke-width:2}
-[data-theme="light"] svg.push .body{fill:#222}
-svg.push .ctl>:is(rect,circle,polygon){fill:#2e2e2e;stroke:#4a4a4a;stroke-width:1.3;transition:fill .12s}
-svg.push .ctl>.pp{fill:#3b3b3b;stroke:#505050}
-svg.push .ctl>.screen{fill:#050505;stroke:#3a3a3a}
-svg.push .ctl>circle{fill:#262626;stroke:#565656}
-svg.push .in{fill:none;stroke:#8f8f8f;stroke-width:1.5}
-svg.push .dot{fill:#bdbdbd}
-svg.push .ln{fill:none;stroke:#9a9a9a;stroke-width:3;stroke-linecap:round}
-svg.push .ln.thin{stroke-width:1.5;stroke:#6a6a6a}
+svg.push .body{fill:#0c0c0c;stroke:#2c2c2c;stroke-width:2}
+svg.push .ctl>:is(rect,circle,polygon){fill:#1b1b1b;stroke:#353535;stroke-width:1.3;transition:fill .12s}
+svg.push .ctl>.pp{fill:#262626;stroke:#3c3c3c}
+svg.push .ctl>.screen{fill:#000;stroke:#2e2e2e}
+svg.push .ctl>circle{fill:#141414;stroke:#404040}
+svg.push .ctl>.top{fill:#222;stroke:#4c4c4c;stroke-width:1;pointer-events:none}
+svg.push .in{fill:none;stroke:#bdbdbd;stroke-width:1.5}
+svg.push .dot{fill:#e4e4e4}
+svg.push .ln{fill:none;stroke:#dcdcdc;stroke-width:3;stroke-linecap:round}
+svg.push .leds{fill:none;stroke:#7a7a7a;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:.1 13}
 svg.push text,svg.cap text{font-family:var(--body);pointer-events:none}
-.pr{font-size:11.5px;font-weight:600;fill:#c9c9c9;letter-spacing:.01em}
-.pr.sm{font-size:10.5px}
-.pr.big{font-size:17px;font-weight:700}
+svg.push .pr{font-weight:600;fill:#e9e9e9}
 .ic{pointer-events:none}
-.ic>*{fill:none;stroke:#c9c9c9;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
-.ic>.f{fill:#c9c9c9}
+.ic>*{fill:none;stroke:#e9e9e9;stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round}
+.ic>.f{fill:#e9e9e9}
 .ic>.w{stroke-width:3.2}
-svg.push .ctl.lit>:is(rect,circle,polygon){fill:var(--rust);stroke:#ffd0a6}
-svg.push .ctl.lit>.pp{fill:color-mix(in srgb,var(--rust) 78%,#222)}
-svg.push .ctl.lit>.screen{fill:#2a1705;stroke:var(--rust)}
-svg.push .ctl.lit .pr{fill:#151515}
-svg.push .ctl.lit .ic>*{stroke:#151515}
-svg.push .ctl.lit .ic>.f,svg.push .ctl.lit .dot{fill:#151515}
-svg.push .ctl.lit :is(.ln,.in){stroke:#151515}
-svg.push .ctl.sel>:is(rect,circle,polygon){stroke:#fff;stroke-width:2.6;fill:color-mix(in srgb,var(--rust) 55%,#2e2e2e)}
-svg.push .ctl.sel>.screen{fill:#1a0f05}
-svg.push .loc{fill:none;stroke:var(--rust);stroke-width:3;pointer-events:none;opacity:.9}
-
-/* Controls */
-.ctl-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;height:calc(100vh - var(--barh) - 33px - env(safe-area-inset-top,0px));height:calc(100dvh - var(--barh) - 33px - env(safe-area-inset-top,0px))}
-.ctl-body .pushwrap{display:grid;place-items:center;height:100%}
-.ctl-body svg.push{width:auto;height:auto;max-width:100%;max-height:100%}
-.card{min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;-webkit-overflow-scrolling:touch}
-.card .hint{margin:auto;font-weight:600}
-.fn{font-size:16px;line-height:1.45}
-.gest{display:flex;flex-direction:column;gap:4px}
-.gest button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:8px;background:var(--panel);min-height:44px;font-size:13.5px;line-height:1.35}
-.gest button[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--rust);background:var(--panel2)}
-.gest em,.sc-row .mode{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.inmode{display:grid;gap:2px;font-size:13.5px;line-height:1.35}
-.inmode dt{margin-top:7px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
-.near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:auto;padding-top:4px}
-.near button{all:unset;cursor:pointer;box-sizing:border-box;min-height:48px;display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;font-weight:700;font-size:13px;line-height:1.15}
-
-/* Modes */
-.msec{margin-top:18px;border-radius:10px}
-.msec>h2,.sw>h2{font:500 20px/1.2 var(--display);margin-bottom:8px}
-.sws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:14px;align-items:start}
-.sw-screen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
-.sw-screen h2{grid-column:1/-1}
-.sw{background:var(--panel);border-radius:10px;padding:10px 10px 6px}
-.sw button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:44px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 10px;align-items:center;padding:5px 4px;border-top:1px solid var(--rule);border-radius:4px}
-.sw .caps{grid-row:span 2;display:flex;gap:4px}
-.sw b{font-weight:700;font-size:15px;align-self:end}
-.sw button>span:last-child{font-size:12.5px;color:var(--ink2);align-self:start}
-.note{margin-top:10px;font-size:14px;color:var(--ink2)}
-.lbody{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;align-items:start}
-.lfeat{display:flex;flex-direction:column;gap:10px;border-radius:10px}
-.lfeat p{font-size:14px}
-.lpic{background:#171717;border-radius:10px;padding:10px}
-svg.lay{display:block;width:100%;height:auto}
-.lp{fill:#333}
-svg.lay text{font:700 21px var(--body);fill:#151515;pointer-events:none}
+/* the display reads the answer */
+svg.push .scr-t{font-family:var(--display);font-weight:500;fill:#fff}
+svg.push .scr-s{font-weight:800;letter-spacing:.14em;text-transform:uppercase;fill:#ff9b3d}
+svg.push .scr-s.idle{fill:#8c8c8c}
+/* can: what the held button combines with. lit: pressed. held: held down. sel: the one being read. */
+svg.push .ctl.can>:is(rect,circle,polygon){fill:#2b1c0e;stroke:#ff9b3d;stroke-width:1.8}
+svg.push .ctl.can>.top{fill:#3a260f;stroke:#ff9b3d}
+svg.push .ctl.lit{filter:drop-shadow(0 0 7px rgba(255,155,61,.55))}
+svg.push .ctl.lit>:is(rect,circle,polygon){fill:#ff9b3d;stroke:#ffd0a6}
+svg.push .ctl.lit>.screen{fill:#000;stroke:#ff9b3d;stroke-width:2.4}
+svg.push .ctl.held{filter:drop-shadow(0 0 7px rgba(255,255,255,.5))}
+svg.push .ctl.held>:is(rect,circle,polygon){fill:#f4f4f4;stroke:#fff}
+svg.push .ctl:is(.lit,.held) .pr{fill:#111}
+svg.push .ctl:is(.lit,.held) .ic>*{stroke:#111}
+svg.push .ctl:is(.lit,.held) .ic>.f,svg.push .ctl:is(.lit,.held) .dot{fill:#111}
+svg.push .ctl:is(.lit,.held) :is(.ln,.in,.leds){stroke:#111}
+svg.push .ctl.sel>:is(rect,circle,polygon){stroke:#fff;stroke-width:2.6}
+svg.push .ctl.sel:not(.lit,.held)>:is(rect,circle,polygon){fill:#333}
+svg.push .ctl.sel>.screen{fill:#000}
+svg.push .loc{fill:none;stroke:#ff9b3d;stroke-width:3;pointer-events:none}
+/* a layout on the pads, in the colors Push lights them */
 .r-root,.r-drum,.r-slice{fill:#ff9b3d;background:#ff9b3d}
 .r-scale,.r-note,.r-rootrow{fill:#e9e9e9;background:#e9e9e9}
 .r-step{fill:#3fc6d6;background:#3fc6d6}
 .r-looplen{fill:#8d8d8d;background:#8d8d8d}
 .r-vel{fill:#f2d24a;background:#f2d24a}
-svg.lay text:is(.r-root,.r-scale,.r-slice){fill:#151515}
-.legend{display:flex;flex-direction:column;gap:5px;font-size:14px}
-.legend li{display:flex;align-items:center;gap:8px}
-.legend i{flex:none;width:20px;height:15px;border-radius:4px}
-.cycle{display:flex;flex-wrap:wrap;gap:3px 7px;align-items:baseline;color:var(--ink2)}
-.cycle b{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.cycle i{font-style:normal;color:var(--mute)}
-.lthumbs{display:flex;flex-direction:column;gap:12px}
-.lgroup h3{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-.lrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.lrow button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:10px;background:var(--panel);border:1.5px solid transparent;min-height:44px}
-.lrow button>span{background:#171717;border-radius:6px;padding:5px}
-.lrow button[aria-pressed="true"]{border-color:var(--rust)}
-.lrow b{font-weight:700;font-size:13.5px;line-height:1.2}
-table.mt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px;line-height:1.35}
-.mt th,.mt td{padding:8px 10px 8px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top}
-.mt thead th{border-top:0;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-bottom:6px}
-.mt tbody th{width:150px}
-.mt thead th:first-child{width:150px}
-.rowh{all:unset;cursor:pointer;font-weight:700;color:var(--rust);min-height:28px}
-.mn{display:none}
-.mn dl{margin-top:8px;display:grid;gap:2px;font-size:14px}
-.mn dt{margin-top:8px}
+svg.push .ctl.painted>.pp.r-root,svg.push .ctl.painted>.pp.r-drum,svg.push .ctl.painted>.pp.r-slice{fill:#ff9b3d;stroke:#ffc892}
+svg.push .ctl.painted>.pp.r-scale,svg.push .ctl.painted>.pp.r-note,svg.push .ctl.painted>.pp.r-rootrow{fill:#e9e9e9;stroke:#fff}
+svg.push .ctl.painted>.pp.r-step{fill:#3fc6d6;stroke:#9be6ef}
+svg.push .ctl.painted>.pp.r-looplen{fill:#8d8d8d;stroke:#b5b5b5}
+svg.push .ctl.painted>.pp.r-vel{fill:#f2d24a;stroke:#f9e89a}
+svg.push .ctl.painted.lit{filter:none}
+svg.push .pl{font-weight:700;font-size:23px;fill:#141414}
+
+/* Controls */
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+.index button{all:unset;cursor:pointer;box-sizing:border-box;min-height:46px;display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:var(--panel2);font-weight:700;font-size:13px;line-height:1.15}
+.index button>span{flex:none}
+.fn{font-size:16px;line-height:1.45}
+.gest{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 10px;align-items:start}
+.gest button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:8px 10px;border-radius:8px;background:var(--panel2);min-height:44px;font-size:13.5px;line-height:1.35}
+.gest button.pair{box-shadow:inset 3px 0 0 var(--ink)}
+.gest button[aria-pressed="true"]{box-shadow:inset 3px 0 0 var(--rust)}
+.gest em,.sc-row .mode{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.inmode{display:grid;gap:2px;font-size:13.5px;line-height:1.35}
+.inmode dt{margin-top:7px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+
+/* Modes */
+.modes{display:flex;flex-direction:column}
+.modes h2{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:12px 4px 5px}
+.modes h2:first-child{margin-top:2px}
+.mrow{all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:44px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:0 10px;align-items:center;padding:4px 6px;border-top:1px solid var(--rule)}
+.mrow .caps{grid-row:span 2;display:flex;gap:4px}
+.mrow b{font-weight:700;font-size:15px;line-height:1.2}
+.mrow b:last-child{grid-row:span 2}
+.mrow>span:last-child{font-size:12.5px;line-height:1.25;color:var(--ink2)}
+.mopen{background:var(--bg);border-radius:10px;margin:4px 0;box-shadow:inset 3px 0 0 var(--rust)}
+.mopen .mrow,.mopen+.mrow{border-top-color:transparent}
+.mbody{display:flex;flex-direction:column;gap:6px;padding:2px 8px 10px 10px}
+.lays{max-width:420px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.lays button{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:5px;padding:6px;border-radius:9px;background:var(--panel);border:1.5px solid transparent;min-height:44px}
+.lays button>span{background:#0c0c0c;border-radius:5px;padding:4px}
+.lays button[aria-pressed="true"]{border-color:var(--rust)}
+.lays b{font-weight:700;font-size:12px;line-height:1.15}
+svg.lay{display:block;width:100%;height:auto}
+.brow{all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:44px;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px;border-radius:8px;font-size:13.5px;line-height:1.35}
+.brow b{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--rust)}
+.brow[aria-pressed="true"]{background:var(--panel2)}
 
 /* Shortcuts */
-.sc-body,.wf-body{display:grid;gap:16px;align-items:start}
-.sc-body{grid-template-columns:minmax(0,1fr) 430px}
-.side{position:sticky;top:0}
-.sc-main{display:flex;flex-direction:column;gap:10px;min-width:0}
-.sc-list{display:flex;flex-direction:column}
-.sc-row{all:unset;cursor:pointer;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr) 104px 50px;gap:4px 12px;align-items:start;padding:9px 8px;min-height:44px;
-  border-top:1px solid var(--rule);font-size:13.5px;line-height:1.35;border-radius:6px}
-.sc-row[aria-pressed="true"]{background:var(--panel);box-shadow:inset 3px 0 0 var(--rust)}
-.sc-row .sec{font-size:11.5px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.sc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 14px;align-items:start}
+.sc-row{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:9px 8px;min-height:44px;border-top:1px solid var(--rule);font-size:13.5px;line-height:1.35;border-radius:6px}
+.sc-row[aria-pressed="true"]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--rust)}
+.sc-row .meta{display:flex;align-items:baseline;gap:10px}
+.sc-row .sec{margin-left:auto;font-size:11.5px;color:var(--mute);font-variant-numeric:tabular-nums}
 
 /* How do I */
-.wf-body{grid-template-columns:230px minmax(0,1fr) 430px}
-.wf-list{display:flex;flex-direction:column}
-.wf-list button{all:unset;cursor:pointer;box-sizing:border-box;min-height:46px;display:flex;align-items:center;padding:6px 10px;border-top:1px solid var(--rule);border-radius:6px;font-weight:700;font-size:14px;line-height:1.2}
-.wf-list button[aria-pressed="true"]{background:var(--panel);box-shadow:inset 3px 0 0 var(--rust)}
-.wf-main h2{font:500 24px/1.15 var(--display);margin-bottom:10px}
-.wf-steps{display:flex;flex-direction:column;gap:5px}
-.wf-steps button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:50px;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border-radius:8px;font-size:16px;line-height:1.35}
+.wf-head{all:unset;cursor:pointer;box-sizing:border-box;flex:none;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 6px 4px 12px;border-radius:10px;background:var(--bg);
+  font:500 20px/1.15 var(--display)}
+.wf-head .ic>*{stroke:currentColor}
+.wf-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 14px}
+.wf-list button{all:unset;cursor:pointer;box-sizing:border-box;min-height:46px;display:flex;align-items:center;padding:6px 10px;border-top:1px solid var(--rule);border-radius:6px;font-weight:700;font-size:14.5px;line-height:1.2}
+.wf-list button[aria-pressed="true"]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--rust)}
+.wf-steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 14px;align-items:start}
+.wf-steps button{all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:50px;display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:8px;font-size:15px;line-height:1.35}
 .wf-steps b{font:600 19px var(--display);color:var(--mute);text-align:right}
-.wf-steps button[aria-current="step"]{background:var(--panel);box-shadow:inset 3px 0 0 var(--rust)}
+.wf-steps button[aria-current="step"]{background:var(--panel2);box-shadow:inset 3px 0 0 var(--rust)}
 .wf-steps button[aria-current="step"] b{color:var(--rust)}
-.legal{margin-top:26px;font-size:12px;color:var(--mute)}
+.legal{margin-top:auto;padding-top:14px;font-size:12px;color:var(--mute)}
 
-@media (max-width:980px){
-  .ctl-body{display:flex;flex-direction:column;height:auto}
-  .ctl-body .pushwrap{display:block;height:auto}
-  .ctl-body svg.push{width:100%;max-height:none}
-  .card{overflow:visible}
-  .card .hint{margin:8px auto}
-  .sws,.lbody,.sw-screen{grid-template-columns:minmax(0,1fr)}
-  table.mt{display:none}
-  .mn{display:block}
-  .sc-body,.wf-body{grid-template-columns:minmax(0,1fr)}
-  .side{order:-1;z-index:5;background:var(--bg);padding-bottom:6px;margin:-10px -16px 0;padding-inline:16px;padding-top:10px}
-  .side svg.push{width:auto;max-width:100%;max-height:34vh;margin:0 auto}
-  .sc-row{grid-template-columns:minmax(0,1fr) auto}
-  .sc-row .keys,.sc-row .does{grid-column:1/-1}
-  .sc-row .mode{align-self:center}
-  .wf-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px;-webkit-overflow-scrolling:touch}
-  .wf-list button{flex:none;border:1px solid var(--rule);white-space:nowrap}
-  .scroll{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+/* the iPad held upright, or a narrow window: Push across the top, the panel under it */
+@media (min-width:761px) and (max-aspect-ratio:5/4){
+  .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .strip{flex:none;height:62px}
+  .index{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+/* a phone: the page scrolls under Push, which stays in view */
+@media (max-width:760px){
+  .stage{display:block;height:auto}
+  .left{position:sticky;top:0;z-index:5;background:var(--bg);gap:8px;margin:-10px -12px 10px;padding:10px 12px 8px}
+  .strip{flex:none;height:50px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .keysrow{height:46px}
+  .holds .key{flex:none;padding:0 12px;white-space:nowrap}
+  .near .key{flex:1 0 auto;padding:0 10px}
+  .steprow{height:50px;gap:6px}
+  .arrow{width:48px}
+  .arrow svg.cap{width:34px;height:28px}
+  .step{font-size:14px;line-height:1.2;padding:2px 10px;gap:8px}
+  .step b{font-size:20px}
+  .legendrow,.note{font-size:12px;line-height:1.2;gap:2px 12px}
+  .legendrow p{display:none}
+  .legend{gap:2px 12px}
+  .panel{overflow:visible;background:none;padding:0;border-radius:0}
+  .sc-list,.gest,.wf-list,.wf-steps{grid-template-columns:minmax(0,1fr)}
 }
 
 </style>
@@ -249,7 +273,7 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag);
   for (const k in attrs) { const v = attrs[k]; if (k === 'on') for (const ev in v) e.addEventListener(ev, v[ev]); else if (k === 'html') e.innerHTML = v;
     else if (v === true) e.setAttribute(k, ''); else if (v !== false && v != null) e.setAttribute(k, v); }
-  for (const c of kids.flat()) if (c != null && c !== false && c !== '') e.append(c.nodeType ? c : document.createTextNode(c)); return e; };
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false && c !== '') e.append(c.nodeType ? c : document.createTextNode(c)); return e; };
 const NS = 'http://www.w3.org/2000/svg';
 // the guide keeps one thing between visits: the theme. Any other key under its prefix belongs to a version that is gone.
 const KEPT = ['pm.theme'];
@@ -260,7 +284,7 @@ try { Object.keys(localStorage).filter(k => k.startsWith('pm.') && !KEPT.include
 const theme = () => store.get('theme', 'dark') === 'light' ? 'light' : 'dark';
 function applyTheme() {
   if (theme() === 'light') document.documentElement.setAttribute('data-theme', 'light'); else document.documentElement.removeAttribute('data-theme');
-  const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#1e1e1e');
+  const m = $('meta[name="theme-color"]'); if (m) m.setAttribute('content', getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() || '#131313');
 }
 function setTheme(t) { store.set('theme', t); applyTheme(); }
 applyTheme();
@@ -327,72 +351,95 @@ const ICONS = {
   play: '<path d="M-.22-.28L.28 0-.22.28z"/>',
 };
 const icon = (name, x, y, s) => `<g class="ic" transform="translate(${f1(x)} ${f1(y)}) scale(${s})">${ICONS[name]}</g>`;
-const LH = 13;               // the size of the print on a button, in canvas pixels
+/* the print is sized to the button it sits on, as large as the button allows */
+const FONT = '600 100px Archivo, "Helvetica Neue", Arial, sans-serif', DFONT = '500 100px Jost, Futura, "Avenir Next", sans-serif';
+const fits = {}, pen = document.createElement('canvas').getContext('2d');
+function fit(text, w, max, font = FONT) { const k = font + '|' + text; if (!(k in fits)) { pen.font = font; fits[k] = pen.measureText(text).width / 100 || .5; } return f1(Math.min(max, w / fits[k])); }
+const print = (t, x, y, size, anchor) => `<text class="pr" font-size="${size}"${anchor ? ` text-anchor="${anchor}"` : ''} x="${f1(x)}" y="${f1(y)}">${esc(t)}</text>`;
 function faceSVG(id, g, i) {
   const f = D.faces[id], [cx, cy] = centre(g), o = [];
-  if (id === 'scenes') return `<text class="pr sm" x="${g.x + 5}" y="${g.y + 16}">${esc(f.text[i])}</text>` + icon(f.icon, g.x + 10, g.y + 33, 13);
+  if (id === 'scenes') return print(f.text[i], g.x + 4, g.y + 18, Math.min(...f.text.map(t => fit(t, g.w - 8, 15)))) + icon(f.icon, g.x + 11, g.y + 41, 15);
   if (id === 'dpad') { const c = shapePx(D.dpadCenter), [x, y] = centre(c), rx = g.w / 2 - 17, ry = g.h / 2 - 17;
     return `<rect class="in" x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="4"/><circle class="dot" cx="${x}" cy="${y}" r="1.6"/>`
-      + icon('chev-up', x, y - ry, 22) + icon('chev-down', x, y + ry, 22) + icon('chev-left', x - rx, y, 22) + icon('chev-right', x + rx, y, 22); }
+      + icon('chev-up', x, y - ry, 24) + icon('chev-down', x, y + ry, 24) + icon('chev-left', x - rx, y, 24) + icon('chev-right', x + rx, y, 24); }
   if (f.icon === 'line-low') return `<path class="ln" d="M${g.x + 10} ${g.y + g.h - 9}h${g.w - 20}"/>`;
   if (f.icon === 'line-high') return `<path class="ln" d="M${g.x + 10} ${g.y + 9}h${g.w - 20}"/>`;
-  if (id === 'strip') return `<path class="ln thin" d="M${g.x + g.w - 16} ${g.y + 14}v${g.h - 28}"/>`;
+  if (id === 'strip') return `<path class="leds" d="M${g.x + g.w - 15} ${g.y + 16}v${g.h - 32}"/>`;
   if (id === 'octup' || id === 'octdown') { const up = id === 'octup', y = g.pts[0][1];      // the block's top or bottom edge
-    return `<text class="pr" text-anchor="middle" x="${f1(cx)}" y="${up ? y + 18 : y - 9}">${esc(f.text[0])}</text>` + icon(f.icon, cx, up ? y + 33 : y - 33, 22); }
+    return print(f.text[0], cx, up ? y + 19 : y - 9, 13.5, 'middle') + icon(f.icon, cx, up ? y + 35 : y - 34, 24); }
   if (id === 'pageleft' || id === 'pageright') { const l = id === 'pageleft', x = g.pts[0][0];   // the block's left or right edge
-    return `<text class="pr" text-anchor="${l ? 'start' : 'end'}" x="${l ? x + 6 : x - 6}" y="${f1(cy + 4)}">${esc(f.text[0])}</text>` + icon(f.icon, l ? x + 47 : x - 47, cy, 22); }
+    return print(f.text[0], l ? x + 5 : x - 5, cy + 4.5, 13.5, l ? 'start' : 'end') + icon(f.icon, l ? x + 49 : x - 49, cy, 24); }
+  if (g.t === 'c') return `<circle class="top" cx="${g.cx}" cy="${g.cy}" r="${f1(g.r * .66)}"/>`;      // the top of a knob
   if (g.t !== 'r') return '';
   if (f.at === 'c') {
-    if (f.icon) o.push(icon(f.icon, cx, cy, id === 'main' ? 30 : 27));
-    if (f.text) o.push(`<text class="pr${f.text[0].length === 1 ? ' big' : g.w < 46 ? ' sm' : ''}" text-anchor="middle" x="${f1(cx)}" y="${f1(cy + (f.text[0].length === 1 ? 5.5 : 4.5))}">${esc(f.text[0])}</text>`);
+    if (f.icon) o.push(icon(f.icon, cx, cy, id === 'main' ? 30 : 28));
+    if (f.text) { const one = f.text[0].length === 1, size = one ? 22 : fit(f.text[0], g.w - 8, 16); o.push(print(f.text[0], cx, cy + size * .36, size, 'middle')); }
   } else {
-    if (f.text) f.text.forEach((t, k) => o.push(`<text class="pr" x="${g.x + 6}" y="${f1((g.h < 40 ? cy + 4 : g.y + 16) + k * LH)}">${esc(t)}</text>`));
-    if (f.icon) o.push(icon(f.icon, g.x + 20, id === 'record' ? g.y + 36 : f.icon === 'dotgrid' || f.icon === 'bars' ? g.y + 21 : cy, 24));
+    if (f.text) { const cap = g.w > 70 ? 14.5 : 13; let lines = f.text;      // one size down a column of buttons, as the hardware prints them
+      if (lines.length === 1 && lines[0].includes(' ') && g.h >= 33 && fit(lines[0], g.w - 10, cap) < 12.5) lines = lines[0].split(' ');
+      const n = lines.length, low = g.h < 40, size = Math.min(...lines.map(t => fit(t, g.w - 10, cap)), low ? (g.h - 8) / (n * 1.06) : cap);
+      lines.forEach((t, k) => o.push(print(t, g.x + 5, (low ? cy - (n - 1) * size * .53 + size * .36 : g.y + 6 + size) + k * size * 1.06, f1(size)))); }
+    if (f.icon) o.push(icon(f.icon, g.x + 21, id === 'record' ? g.y + 36 : f.icon === 'dotgrid' || f.icon === 'bars' ? g.y + 22 : cy, 25));
   }
   return o.join('');
 }
-function shapeSVG(id, g, i) {
-  const k = id === 'pads' ? ' class="pp"' : id === 'display' ? ' class="screen"' : '';
-  if (g.t === 'r') return `<rect data-s="${i}"${k} x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="${id === 'pads' ? 5 : id === 'strip' ? 7 : 4}"/>`;
+function shapeSVG(id, g, i, pads) {
+  const k = id === 'pads' ? ` class="pp${pads ? ' r-' + pads.rows[i >> 3][i & 7] : ''}"` : id === 'display' ? ' class="screen"' : '';
+  if (g.t === 'r') return `<rect data-s="${i}"${k} x="${g.x}" y="${g.y}" width="${g.w}" height="${g.h}" rx="${id === 'pads' || id === 'strip' ? 7 : 5}"/>`;
   if (g.t === 'c') return `<circle data-s="${i}" cx="${g.cx}" cy="${g.cy}" r="${g.r}"/>`;
   return `<polygon data-s="${i}" points="${g.pts.map(p => p.join(',')).join(' ')}"/>`;
 }
-function pushSVG({lit = [], sel = null} = {}) {
-  const L = new Set(lit), o = [`<svg class="push" viewBox="0 0 ${CW} ${CH}" xmlns="${NS}" role="img" aria-label="Push 3">`, `<rect class="body" x="1" y="1" width="${CW - 2}" height="${CH - 2}" rx="22"/>`];
-  for (const c of D.controls) { const gs = GEO[c.id];
-    o.push(`<g class="ctl${L.has(c.id) ? ' lit' : ''}${sel === c.id ? ' sel' : ''}" data-k="${c.id}"><title>${esc(c.name)}</title>`, gs.map((g, i) => shapeSVG(c.id, g, i)).join(''), gs.map((g, i) => faceSVG(c.id, g, i)).join(''), '</g>'); }
+/* lit: what a gesture presses. held: what it holds down. can: what the held button combines with.
+   pads: a layout to paint on the grid. screen: what Push's display reads. */
+function pushSVG({lit = [], held = [], can = [], sel = null, pads = null, screen = null} = {}) {
+  const L = new Set(lit), H = new Set(held), C = new Set(can), o = [`<svg class="push" viewBox="0 0 ${CW} ${CH}" xmlns="${NS}" role="img" aria-label="Push 3">`, `<rect class="body" x="1" y="1" width="${CW - 2}" height="${CH - 2}" rx="26"/>`];
+  for (const c of D.controls) { const gs = GEO[c.id], on = L.has(c.id) || H.has(c.id), paint = c.id === 'pads' ? pads : null;
+    o.push(`<g class="ctl${L.has(c.id) ? ' lit' : ''}${H.has(c.id) ? ' held' : ''}${C.has(c.id) && !on ? ' can' : ''}${sel === c.id ? ' sel' : ''}${paint ? ' painted' : ''}" data-k="${c.id}"><title>${esc(c.name)}</title>`,
+      gs.map((g, i) => shapeSVG(c.id, g, i, paint)).join(''), gs.map((g, i) => faceSVG(c.id, g, i)).join(''));
+    if (paint && paint.labels) gs.forEach((g, i) => o.push(`<text class="pl" text-anchor="middle" x="${f1(g.x + g.w / 2)}" y="${f1(g.y + g.h / 2 + 8)}">${esc(paint.labels[i >> 3][i & 7])}</text>`));
+    o.push('</g>'); }
+  if (screen) { const g = GEO.display[0];
+    if (screen.title) o.push(`<text class="scr-t" font-size="${fit(screen.title, g.w - 60, 56, DFONT)}" x="${g.x + 30}" y="${g.y + (screen.sub ? 68 : 84)}">${esc(screen.title)}</text>`);
+    if (screen.sub) o.push(`<text class="scr-s${screen.title ? '' : ' idle'}" font-size="${fit(screen.sub.toUpperCase(), (g.w - 60) / 1.16, 21)}" x="${g.x + 30}" y="${g.y + (screen.title ? 104 : 74)}">${esc(screen.sub)}</text>`); }
   if (sel && GEO[sel].length === 1) { const g = GEO[sel][0], [x, y] = centre(g), r = (g.t === 'c' ? g.r : g.t === 'r' ? Math.hypot(g.w, g.h) / 2 : 62) + 12;
     if (r < 130) o.push(`<circle class="loc" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/>`); }
   o.push('</svg>');
   return o.join('');
 }
-function diagram({lit = [], sel = null, onPick = null} = {}) {
-  const el = h('div', {class: 'pushwrap', html: pushSVG({lit, sel})});
+function diagram({onPick = null, ...look} = {}) {
+  const el = h('div', {class: 'pushwrap', html: pushSVG(look)});
   el.addEventListener('click', e => { const svg = el.firstElementChild, m = svg.getScreenCTM(); if (!m || !onPick) return;
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse()), id = pick(p.x, p.y); if (id) onPick(id); });
-  el.light = (l, s) => { el.innerHTML = pushSVG({lit: l, sel: s}); };
   return el;
 }
 /* a control's own face on a small key, for lists */
 function keycap(id) { const f = D.faces[id];
   return `<svg class="cap" viewBox="-22 -18 44 36" aria-hidden="true"><rect x="-21" y="-17" width="42" height="34" rx="5"/>${f.icon && ICONS[f.icon] ? icon(f.icon, 0, 0, 26) : f.text ? `<text class="pr${f.text[0].length === 1 ? ' big' : ' sm'}" text-anchor="middle" y="${f.text[0].length === 1 ? 6 : 4}">${esc(f.text[0].split(' ')[0])}</text>` : GEO[id][0].t === 'c' ? '<circle class="knob" r="10"/>' : '<circle class="dot" r="3"/>'}</svg>`; }
 
-/* ---------------------------------------------------------------- the pages */
+/* ---------------------------------------------------------------- the pages: one stage. Push on the left at one size on
+   every page, a row of keys under it, the answer in the panel beside it. Only the panel scrolls. */
 const TABS = [['controls', 'Controls'], ['modes', 'Modes'], ['shortcuts', 'Shortcuts'], ['howdoi', 'How do I']];
-const S = {page: 'controls', ctl: {sel: null, lit: null}, sc: {f: 'all', row: null}, wf: {id: D.workflows[0].id, step: 0}, modes: {layout: D.layouts[0].id, col: {}}};
+const S = {page: 'controls', ctl: {sel: null, held: null, row: null}, sc: {f: 'all', row: null}, wf: {id: D.workflows[0].id, step: 0, open: false},
+  modes: {open: null, track: Object.keys(D.tracks)[0], layout: D.layouts[0].id, col: {}, row: null}};
 const PAGES = {};
 const view = () => $('#pg');
-function draw() { const v = view(); v.innerHTML = ''; v.className = 'pg p-' + S.page; PAGES[S.page](v); }
+function draw(keep = true) { const v = view(), old = $('.panel', v), y = keep ? [$('#page').scrollTop, old ? old.scrollTop : 0] : [0, 0];
+  v.innerHTML = ''; v.className = 'pg p-' + S.page; PAGES[S.page](v);
+  $('#page').scrollTop = y[0]; const p = $('.panel', v); if (p) p.scrollTop = y[1]; }
 function page(id, after) {
   if (!PAGES[id]) id = 'controls';
   S.page = id; $$('#bar .tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === id ? 'true' : 'false'));
   try { history.replaceState(null, '', '#' + id); } catch (e) {}
-  draw(); $('#page').scrollTop = 0;
+  draw(false);
   if (after) requestAnimationFrame(() => after(view()));
 }
+const stage = (v, dia, strip, panel) => v.append(h('div', {class: 'stage'}, h('div', {class: 'left'}, dia, h('div', {class: 'strip scroll'}, strip)), h('aside', {class: 'panel'}, panel)));
 const turn = d => { const i = TABS.findIndex(t => t[0] === S.page); page(TABS[(i + d + TABS.length) % TABS.length][0]); };
 const show = sel => v => { const el = v.querySelector(sel); if (!el) return; el.scrollIntoView({block: 'center'}); el.classList.add('flash'); };
-const goControl = id => { S.ctl = {sel: id, lit: null}; page('controls'); };
+const HOLDS = new Set(D.held);
+const partnersOf = id => [...new Set(D.shortcuts.filter(s => s.held === id).flatMap(s => s.lit))].filter(k => k !== id);
+const heldOf = s => s.kind === 'combo' ? s.keys[0].lit : [];
+const goControl = id => { S.ctl = {sel: id, held: HOLDS.has(id) ? id : null, row: null}; page('controls'); };
 const keysOf = s => s.keys.map(k => k.label);
 const plain = s => (s.kind === 'hold' ? 'Hold ' : '') + keysOf(s).join(' + ');
 function keyChips(s) {
@@ -401,96 +448,113 @@ function keyChips(s) {
   s.keys.forEach((k, i) => { if (i) o.push(h('i', {}, '+')); o.push(h('b', {class: 'k' + (i === 0 && s.kind === 'combo' ? ' held' : '')}, k.label)); });
   return h('span', {class: 'keys'}, o);
 }
+const key = (id, attrs, cap) => h('button', {class: 'key', 'aria-label': CTL[id].name, ...attrs}, cap ? h('span', {html: keycap(id)}) : '', cap ? CTL[id].name : CTL[id].chip);
+const glyph = (name, s) => h('span', {html: `<svg class="cap" viewBox="-22 -18 44 36" aria-hidden="true">${icon(name, 0, 0, s)}</svg>`});
 
-/* ---- Controls: what is this button */
+/* ---- Controls: what is this button. Press it as you would on Push: a button that is held latches, the buttons it
+   combines with glow, and the second press gives the answer. */
+function pickCtl(id) { const st = S.ctl;
+  if (st.held && id !== st.held && id !== st.sel && partnersOf(st.held).includes(id)) S.ctl = {sel: id, held: st.held, row: null};
+  else if (id === st.sel) S.ctl = st.held && st.held !== id ? {sel: st.held, held: st.held, row: null} : {sel: null, held: null, row: null};
+  else if (id === st.held) S.ctl = {sel: id, held: id, row: null};
+  else S.ctl = {sel: id, held: HOLDS.has(id) ? id : null, row: null};
+  draw(false); }
 PAGES.controls = v => {
-  const st = S.ctl, c = st.sel && CTL[st.sel];
-  const dia = diagram({sel: st.sel, lit: st.lit || [], onPick: id => { S.ctl = {sel: id, lit: null}; draw(); }});
-  const card = h('aside', {class: 'card'});
-  if (!c) card.append(h('p', {class: 'muted hint'}, 'Tap a control.'));
-  else {
-    const rows = D.shortcuts.map((s, i) => [s, i]).filter(([s]) => s.keys.some(k => k.ids.includes(c.id)));
-    const cells = D.tables.flatMap(t => t.rows.filter(r => r.ctl.includes(c.id)).flatMap(r => t.cols.filter(col => r.cells[col.id]).map(col => [col.name, r.label === c.name ? '' : r.label, r.cells[col.id].t])));
-    const near = D.clusters.find(cl => cl.includes(c.id)).filter(id => id !== c.id);
-    card.append(h('div', {class: 'ro'}, h('b', {}, c.name)), h('p', {class: 'fn'}, c.fn));
-    if (rows.length) card.append(h('div', {class: 'gest'}, rows.map(([s]) => h('button', {'aria-pressed': st.lit === s.lit ? 'true' : 'false', on: {click: () => { st.lit = st.lit === s.lit ? null : s.lit; draw(); }}},
-      keyChips(s), h('span', {}, s.does), s.mode === 'Any' ? '' : h('em', {}, s.mode)))));
-    if (cells.length) card.append(h('dl', {class: 'inmode'}, cells.map(([col, label, t]) => [h('dt', {}, label ? `${col} · ${label}` : col), h('dd', {}, t)])));
-    card.append(h('div', {class: 'near'}, near.map(id => h('button', {'data-k': id, 'aria-label': CTL[id].name, on: {click: () => { S.ctl = {sel: id, lit: null}; draw(); }}}, h('span', {html: keycap(id)}), CTL[id].name))));
-  }
-  v.append(h('div', {class: 'ctl-body'}, dia, card));
+  const st = S.ctl, c = st.sel && CTL[st.sel], pair = c && st.held && st.held !== c.id, row = st.row != null ? D.shortcuts[st.row] : null;
+  const dia = diagram({sel: st.sel, lit: row ? row.lit : [], held: row ? heldOf(row) : st.held ? [st.held] : [], can: !row && st.held ? partnersOf(st.held) : [],
+    screen: c ? {title: pair ? `${CTL[st.held].chip} + ${c.name}` : c.name, sub: row ? plain(row) : st.held && !pair ? 'Tap a lit button' : ''} : {sub: 'Tap a control'}, onPick: pickCtl});
+  if (!c) return stage(v, dia, h('div', {class: 'keysrow holds'}, D.held.map(id => key(id, {'data-k': id, on: {click: () => pickCtl(id)}}))),
+    h('div', {class: 'index'}, D.controls.map(x => h('button', {'data-k': x.id, on: {click: () => pickCtl(x.id)}}, h('span', {html: keycap(x.id)}), x.name))));
+  const rows = D.shortcuts.map((s, i) => [s, i]).filter(([s]) => s.keys.some(k => k.ids.includes(c.id)));
+  if (pair) rows.sort((a, b) => (b[0].held === st.held) - (a[0].held === st.held));
+  const cells = D.tables.flatMap(t => t.rows.filter(r => r.ctl.includes(c.id)).flatMap(r => t.cols.filter(col => r.cells[col.id]).map(col => [col.name, r.label === c.name ? '' : r.label, r.cells[col.id].t])));
+  const near = D.clusters.find(cl => cl.includes(c.id)).filter(id => id !== c.id);
+  stage(v, dia, h('div', {class: 'keysrow near'}, near.map(id => key(id, {'data-k': id, on: {click: () => { S.ctl = {sel: id, held: HOLDS.has(id) ? id : null, row: null}; draw(false); }}}, true))), [
+    h('p', {class: 'fn'}, c.fn),
+    rows.length ? h('div', {class: 'gest'}, rows.map(([s, i]) => h('button', {class: pair && s.held === st.held ? 'pair' : null, 'aria-pressed': st.row === i ? 'true' : 'false', on: {click: () => { st.row = st.row === i ? null : i; draw(); }}},
+      keyChips(s), h('span', {}, s.does), s.mode === 'Any' ? '' : h('em', {}, s.mode)))) : '',
+    cells.length ? h('dl', {class: 'inmode'}, cells.map(([col, label, t]) => [h('dt', {}, label ? `${col} · ${label}` : col), h('dd', {}, t)])) : '']);
 };
 
-/* ---- Modes: what the surface has become */
-function layoutSVG(l, big) {
-  const [pw, ph] = D.padSize, px = D.canvas.ux * 7.65, py = D.canvas.uy * 6.9, o = [`<svg class="lay" viewBox="0 0 ${f1(7 * px + pw)} ${f1(7 * py + ph)}" xmlns="${NS}" role="img" aria-label="${esc(l.name)}">`];
-  l.rows.forEach((row, r) => row.forEach((reg, c) => { const x = f1(c * px), y = f1(r * py);
-    o.push(`<rect class="lp r-${reg}" x="${x}" y="${y}" width="${pw}" height="${ph}" rx="6"/>`);
-    if (big && l.labels) o.push(`<text class="r-${reg}" text-anchor="middle" x="${f1(x + pw / 2)}" y="${f1(y + ph / 2 + 7)}">${esc(l.labels[r][c])}</text>`); }));
+/* ---- Modes: what the surface has become. Open a mode: its button lights, the controls that change glow, and the
+   panel says what each one becomes. Note Mode paints the chosen layout on the pads. */
+const LAYOUT_MODE = 'note';                 // the mode whose pads follow the Layout button
+const colsOf = m => D.tables.flatMap(t => t.cols.filter(c => c.name === m.name || c.name.startsWith(m.name + ',')).map(c => [t, c]));
+const trackOf = c => Object.keys(D.tracks).find(k => c.name.toLowerCase().endsWith(', ' + D.tracks[k].toLowerCase()));
+const MODE_ITEMS = [...D.modes.map(m => ({...m, cols: colsOf(m)})),      // and a table no mode owns is an item of its own, with its columns to pick from
+  ...D.tables.filter(t => !D.modes.some(m => colsOf(m).some(([x]) => x === t))).map(t => ({id: t.id, name: t.name, group: 'state', keys: [], how: '', cols: t.cols.map(c => [t, c]), pick: true}))];
+function colNow(m) { const st = S.modes;
+  if (m.pick) return m.cols.find(([t, c]) => c.id === st.col[t.id]) || m.cols[0];
+  return m.cols.length > 1 ? m.cols.find(([, c]) => trackOf(c) === st.track) : m.cols[0]; }
+function openCol(t, c) { const m = MODE_ITEMS.find(x => x.cols.some(([, y]) => y === c)), tr = trackOf(c);
+  S.modes = {...S.modes, open: m.id, row: null, col: {...S.modes.col, [t.id]: c.id}, ...(tr ? {track: tr, layout: D.cycles[tr][0]} : {})}; }
+PAGES.modes = v => {
+  const st = S.modes, m = MODE_ITEMS.find(x => x.id === st.open), tc = m && colNow(m), rows = tc ? tc[0].rows.filter(r => r.cells[tc[1].id]) : [];
+  const L = m && m.id === LAYOUT_MODE ? D.layouts.find(l => l.id === st.layout) : null, row = st.row != null ? rows[st.row] : null;
+  const set = (ch, top) => { S.modes = {...st, ...ch}; draw(); const p = $('.panel'), e = $(`[data-mode="${S.modes.open}"]`); if (top && p && e && p.scrollHeight > p.clientHeight) p.scrollTop = e.offsetTop - p.offsetTop; };
+  const dia = diagram({lit: row ? row.ctl : m ? m.keys : [], can: rows.flatMap(r => r.ctl), pads: L,
+    screen: m ? {title: m.name, sub: row ? row.label : L ? L.name : m.how} : {sub: 'Pick a mode'},
+    onPick: id => { const i = rows.findIndex(r => r.ctl.includes(id)); if (i < 0) return goControl(id); set({row: i}); const e = $(`.brow[data-row="${i}"]`); if (e) e.scrollIntoView({block: 'nearest'}); }});
+  const body = () => { const o = [];
+    if (L) o.push(h('div', {class: 'chipsrow'}, Object.keys(D.tracks).map(tr => h('button', {class: 'chip', 'data-track': tr, 'aria-pressed': tr === st.track ? 'true' : 'false', on: {click: () => set({track: tr, layout: D.cycles[tr][0], row: null})}}, D.tracks[tr]))),
+      h('div', {class: 'lays'}, D.cycles[st.track].map(id => D.layouts.find(l => l.id === id)).map(l => h('button', {'data-layout': l.id, 'aria-pressed': l.id === L.id ? 'true' : 'false', on: {click: () => set({layout: l.id})}}, h('span', {html: layoutSVG(l)}), h('b', {}, l.name)))));
+    if (m.pick) o.push(h('div', {class: 'chipsrow'}, m.cols.map(([t, c]) => h('button', {class: 'chip', 'data-col': c.id, 'aria-pressed': c === tc[1] ? 'true' : 'false', on: {click: () => set({col: {...st.col, [t.id]: c.id}, row: null})}}, c.name))));
+    o.push(rows.map((r, i) => h('button', {class: 'brow', 'data-row': i, 'aria-pressed': st.row === i ? 'true' : 'false', on: {click: () => set({row: st.row === i ? null : i})}}, h('b', {}, r.label), h('span', {}, r.cells[tc[1].id].t))));
+    return h('div', {class: 'mbody'}, o); };
+  const item = x => { const open = m === x;
+    const head = h('button', {class: 'mrow', 'data-mode': x.id, 'aria-expanded': open ? 'true' : 'false', on: {click: () => set({open: open ? null : x.id, row: null}, true)}},
+      h('span', {class: 'caps', html: x.keys.map(keycap).join('')}), h('b', {}, x.name), x.how ? h('span', {}, x.how) : '');
+    return open ? h('div', {class: 'mopen'}, head, body()) : head; };
+  const group = (name, g) => [h('h2', {}, name), MODE_ITEMS.filter(x => x.group === g).map(item)];
+  stage(v, dia, L ? h('div', {class: 'legendrow'}, h('ul', {class: 'legend'}, L.regions.map(r => h('li', {}, h('i', {class: 'r-' + r.id}), r.name))), L.hold ? h('p', {}, L.hold) : '')
+    : h('p', {class: 'note'}, D.independent.t), h('div', {class: 'modes'}, group('The pads', 'pads'), group('The screen', 'screen'), group('Push', 'state')));
+};
+function layoutSVG(l) {
+  const o = [`<svg class="lay" viewBox="0 0 79 59" xmlns="${NS}" role="img" aria-label="${esc(l.name)}">`];
+  l.rows.forEach((row, r) => row.forEach((reg, c) => o.push(`<rect class="lp r-${reg}" x="${c * 10}" y="${f1(r * 7.5)}" width="9" height="6.5" rx="1.2"/>`)));
   o.push('</svg>');
   return o.join('');
 }
-function modeTable(t) {
-  const col = S.modes.col[t.id] || t.cols[0].id;
-  const label = r => h('button', {class: 'rowh', on: {click: () => goControl(r.ctl[0])}}, r.label);
-  const wide = h('table', {class: 'mt'}, h('thead', {}, h('tr', {}, h('th', {}), t.cols.map(c => h('th', {'data-col': c.id}, c.name)))),
-    h('tbody', {}, t.rows.map(r => h('tr', {}, h('th', {}, label(r)), t.cols.map(c => h('td', {}, r.cells[c.id] ? r.cells[c.id].t : ''))))));
-  const narrow = h('div', {class: 'mn'}, h('div', {class: 'chipsrow scroll'}, t.cols.map(c => h('button', {class: 'chip', 'aria-pressed': c.id === col ? 'true' : 'false', on: {click: () => { S.modes.col[t.id] = c.id; draw(); }}}, c.name))),
-    h('dl', {}, t.rows.filter(r => r.cells[col]).map(r => [h('dt', {}, label(r)), h('dd', {}, r.cells[col].t)])));
-  return h('section', {class: 'msec', id: 't-' + t.id}, h('h2', {}, t.name), wide, narrow);
-}
-PAGES.modes = v => {
-  const T = Object.fromEntries(D.tables.map(t => [t.id, t])), L = D.layouts.find(l => l.id === S.modes.layout) || D.layouts[0];
-  const panel = (name, group) => h('div', {class: 'sw sw-' + group}, h('h2', {}, name), D.modes.filter(m => m.group === group).map(m =>
-    h('button', {'data-mode': m.id, on: {click: () => goControl(m.keys[0])}}, h('span', {class: 'caps', html: m.keys.map(keycap).join('')}), h('b', {}, m.name), h('span', {}, m.how))));
-  v.append(h('section', {class: 'sws'}, panel('The pads', 'pads'), panel('The screen', 'screen'), panel('Push', 'state')), h('p', {class: 'note'}, D.independent.t));
-  const thumbs = Object.keys(D.tracks).map(tr => h('div', {class: 'lgroup'}, h('h3', {}, D.tracks[tr]), h('div', {class: 'lrow'}, D.layouts.filter(l => l.track === tr).map(l =>
-    h('button', {'data-layout': l.id, 'aria-pressed': l.id === L.id ? 'true' : 'false', on: {click: () => { S.modes.layout = l.id; draw(); }}}, h('span', {html: layoutSVG(l, false)}), h('b', {}, l.name))))));
-  const feat = h('div', {class: 'lfeat'}, h('div', {class: 'ro'}, h('span', {}, D.tracks[L.track]), h('b', {}, L.name)), h('div', {class: 'lpic', html: layoutSVG(L, true)}),
-    h('ul', {class: 'legend'}, L.regions.map(r => h('li', {}, h('i', {class: 'r-' + r.id}), r.name))),
-    L.hold ? h('p', {}, L.hold) : '', h('p', {class: 'cycle'}, h('b', {}, 'Layout'), D.cycles[L.track].flatMap((id, i) => [i ? h('i', {}, '›') : '', h('span', {}, D.layouts.find(l => l.id === id).name)])));
-  v.append(h('section', {class: 'msec', id: 'layouts'}, h('h2', {}, 'Layout'), h('div', {class: 'lbody'}, feat, h('div', {class: 'lthumbs'}, thumbs))),
-    modeTable(T.pads), modeTable(T.screen), modeTable(T.workflow), modeTable(T.state));
-};
 
-/* ---- Shortcuts: what do I hold to do that */
+/* ---- Shortcuts: what do I hold to do that. A key under Push, or a button on it, keeps the rows that name it. */
 PAGES.shortcuts = v => {
-  const st = S.sc, filters = [['all', 'All'], ...D.held.map(id => [id, CTL[id].chip]), ['hold', 'Holds'], ['repeat', 'Repeat presses']];
-  const rows = D.shortcuts.map((s, i) => [s, i]).filter(([s]) => st.f === 'all' || s.held === st.f || s.kind === st.f);
+  const st = S.sc, kinds = [['all', 'All'], ['k:hold', 'Holds'], ['k:repeat', 'Repeat presses']], by = CTL[st.f] ? st.f : null;
+  const rows = D.shortcuts.map((s, i) => [s, i]).filter(([s]) => st.f === 'all' || 'k:' + s.kind === st.f || s.lit.includes(st.f));
   const cur = st.row != null && rows.some(([, i]) => i === st.row) ? D.shortcuts[st.row] : null;
-  const dia = diagram({lit: cur ? cur.lit : CTL[st.f] ? [st.f] : [], onPick: goControl});
-  const list = h('div', {class: 'sc-list'}, rows.map(([s, i]) => h('button', {class: 'sc-row', 'data-i': i, 'aria-pressed': cur === s ? 'true' : 'false', on: {click: () => { st.row = st.row === i ? null : i; draw(); }}},
-    keyChips(s), h('span', {class: 'does'}, s.does), h('span', {class: 'mode'}, s.mode === 'Any' ? '' : s.mode), h('span', {class: 'sec'}, '§ ' + s.sec))));
-  const y = $('#page').scrollTop;
-  v.append(h('div', {class: 'sc-body'}, h('div', {class: 'sc-main'},
-    h('div', {class: 'chipsrow scroll'}, filters.map(([id, name]) => h('button', {class: 'chip', 'data-f': id, 'aria-pressed': st.f === id ? 'true' : 'false', on: {click: () => { S.sc = {f: id, row: null}; draw(); $('#page').scrollTop = 0; }}}, name))), list),
-    h('div', {class: 'side'}, dia)));
-  $('#page').scrollTop = y;
+  const filter = id => { S.sc = {f: st.f === id ? 'all' : id, row: null}; draw(false); };
+  const dia = diagram({lit: cur ? cur.lit : by && !HOLDS.has(by) ? [by] : [], held: cur ? heldOf(cur) : by && HOLDS.has(by) ? [by] : [], can: cur || !by ? [] : rows.flatMap(([s]) => s.lit),
+    screen: cur ? {title: plain(cur), sub: cur.mode === 'Any' ? '' : cur.mode} : by ? {title: CTL[by].name, sub: 'Tap a row'} : {sub: 'Tap a row or a button'},
+    onPick: id => D.shortcuts.some(s => s.lit.includes(id)) ? filter(id) : goControl(id)});
+  stage(v, dia, h('div', {class: 'keysrow holds'}, D.held.map(id => key(id, {'data-f': id, 'aria-pressed': st.f === id ? 'true' : 'false', on: {click: () => filter(id)}}))), [
+    h('div', {class: 'chipsrow'}, kinds.map(([id, name]) => h('button', {class: 'chip', 'data-f': id, 'aria-pressed': st.f === id ? 'true' : 'false', on: {click: () => { S.sc = {f: id, row: null}; draw(false); }}}, name)),
+      by && !HOLDS.has(by) ? h('button', {class: 'chip', 'aria-pressed': 'true', on: {click: () => filter(by)}}, CTL[by].chip) : ''),
+    h('div', {class: 'sc-list'}, rows.map(([s, i]) => h('button', {class: 'sc-row', 'data-i': i, 'aria-pressed': cur === s ? 'true' : 'false', on: {click: () => { st.row = st.row === i ? null : i; draw(); }}},
+      keyChips(s), h('span', {class: 'does'}, s.does), h('span', {class: 'meta'}, s.mode === 'Any' ? '' : h('span', {class: 'mode'}, s.mode), h('span', {class: 'sec'}, '§ ' + s.sec)))))]);
 };
 
-/* ---- How do I: the recipes, each step lighting the controls it uses */
+/* ---- How do I: the recipes, each step lighting the controls it uses. The step sits under Push with a key each side. */
 PAGES.howdoi = v => {
-  const st = S.wf, w = D.workflows.find(x => x.id === st.id) || D.workflows[0], k = Math.min(st.step || 0, w.steps.length - 1);
-  const go = (id, step) => { S.wf = {id, step}; draw(); };
-  const list = h('div', {class: 'wf-list scroll'}, D.workflows.map(x => h('button', {'data-w': x.id, 'aria-pressed': x.id === w.id ? 'true' : 'false', on: {click: () => go(x.id, 0)}}, x.name)));
-  const steps = h('ol', {class: 'wf-steps'}, w.steps.map((s, i) => h('li', {}, h('button', {'aria-current': i === k ? 'step' : null, on: {click: () => go(w.id, i)}}, h('b', {}, String(i + 1)), h('span', {}, s.t)))));
-  const y = $('#page').scrollTop;
-  v.append(h('div', {class: 'wf-body'}, list, h('div', {class: 'wf-main'}, h('h2', {}, w.name), steps), h('div', {class: 'side'}, diagram({lit: w.steps[k].c, onPick: goControl}))),
-    h('p', {class: 'legal'}, D.legal));
-  $('#page').scrollTop = y;
-  if (list.scrollWidth > list.clientWidth) list.scrollLeft = list.querySelector('[aria-pressed="true"]').offsetLeft - list.offsetLeft - 16;   // the phone's strip of recipes
+  const st = S.wf, w = D.workflows.find(x => x.id === st.id) || D.workflows[0], k = Math.min(st.step || 0, w.steps.length - 1), n = w.steps.length;
+  const go = (id, step, open) => { S.wf = {id, step, open: !!open}; draw(id === w.id && !!open === !!st.open); };
+  const arrow = (d, name, label) => h('button', {class: 'key arrow', 'data-d': d, 'aria-label': label, disabled: k + d < 0 || k + d >= n, on: {click: () => go(w.id, k + d)}}, glyph(name, 30));
+  stage(v, diagram({lit: w.steps[k].c, screen: {title: w.name, sub: `Step ${k + 1} of ${n}`}, onPick: goControl}),
+    h('div', {class: 'steprow'}, arrow(-1, 'chev-left', 'The step before'), h('p', {class: 'step'}, h('b', {}, String(k + 1)), h('span', {}, w.steps[k].t)), arrow(1, 'chev-right', 'The next step')), [
+    h('button', {class: 'wf-head', 'aria-expanded': st.open ? 'true' : 'false', on: {click: () => go(w.id, k, !st.open)}}, h('b', {}, w.name), glyph(st.open ? 'chev-up' : 'chev-down', 26)),
+    h('div', {class: 'wf-list', hidden: !st.open}, D.workflows.map(x => h('button', {'data-w': x.id, 'aria-pressed': x.id === w.id ? 'true' : 'false', on: {click: () => go(x.id, 0)}}, x.name))),
+    h('ol', {class: 'wf-steps', hidden: !!st.open}, w.steps.map((s, i) => h('li', {}, h('button', {'aria-current': i === k ? 'step' : null, on: {click: () => go(w.id, i)}}, h('b', {}, String(i + 1)), h('span', {}, s.t))))),
+    h('p', {class: 'legal'}, D.legal)]);
 };
 
 /* ---------------------------------------------------------------- one search: controls, shortcuts, modes, layouts, recipes */
 const INDEX = [
   ...D.controls.map(c => ({kind: 'Control', title: c.name, sub: c.fn, go: () => goControl(c.id)})),
   ...D.shortcuts.map((s, i) => ({kind: 'Shortcut', title: plain(s), sub: s.does + (s.mode === 'Any' ? '' : ' ' + s.mode), go: () => { S.sc = {f: 'all', row: i}; page('shortcuts', show(`.sc-row[data-i="${i}"]`)); }})),
-  ...D.modes.map(m => ({kind: 'Mode', title: m.name, sub: m.how, go: () => page('modes', show(`[data-mode="${m.id}"]`))})),
-  ...D.layouts.map(l => ({kind: 'Layout', title: l.name, sub: D.tracks[l.track], go: () => { S.modes.layout = l.id; page('modes', show('.lfeat')); }})),
+  ...D.modes.map(m => ({kind: 'Mode', title: m.name, sub: m.how, go: () => { S.modes = {...S.modes, open: m.id, row: null}; page('modes', show(`[data-mode="${m.id}"]`)); }})),
+  ...D.layouts.map(l => ({kind: 'Layout', title: l.name, sub: D.tracks[l.track], go: () => { S.modes = {...S.modes, open: LAYOUT_MODE, track: l.track, layout: l.id, row: null}; page('modes', show(`[data-layout="${l.id}"]`)); }})),
   ...D.tables.flatMap(t => t.rows.flatMap(r => t.cols.filter(c => r.cells[c.id]).map(c => ({kind: 'Mode', title: `${c.name}: ${r.label}`, sub: r.cells[c.id].t, weak: true,
-    go: () => { S.modes.col[t.id] = c.id; page('modes', show(`#t-${t.id}`)); }})))),
+    go: () => { openCol(t, c); S.modes.row = t.rows.filter(x => x.cells[c.id]).indexOf(r); page('modes', show(`.brow[data-row="${S.modes.row}"]`)); }})))),
   ...D.workflows.map(w => ({kind: 'How do I', title: w.name, sub: w.steps.map(s => s.t).join(' '), steps: w.steps,
-    go: q => { const i = w.steps.findIndex(s => q.every(t => s.t.toLowerCase().includes(t))); S.wf = {id: w.id, step: Math.max(0, i)}; page('howdoi'); }})),
+    go: q => { const i = w.steps.findIndex(s => q.every(t => s.t.toLowerCase().includes(t))); S.wf = {id: w.id, step: Math.max(0, i), open: false}; page('howdoi'); }})),
 ];
 INDEX.forEach(e => { e.t = e.title.toLowerCase(); e.hay = (e.title + ' ' + e.sub).toLowerCase(); });
 function find(text) {
@@ -515,6 +579,12 @@ function buildBar() {
     h('nav', {class: 'tabs', 'aria-label': 'Pages'}, TABS.map(([id, name]) => h('button', {'data-p': id, 'aria-selected': 'false', on: {click: () => page(id)}}, name))),
     h('div', {class: 'search'}, input, out));
 }
+/* the print is measured with the book's own type, so measure again once that has loaded */
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { for (const k in fits) delete fits[k]; if ($('.stage')) draw(); });
+/* the guide sits beside the hardware while both hands are on it: keep the screen on */
+let wake = null;
+const stayAwake = async () => { try { if (navigator.wakeLock && document.visibilityState === 'visible' && (!wake || wake.released)) wake = await navigator.wakeLock.request('screen'); } catch (e) {} };
+document.addEventListener('visibilitychange', stayAwake); document.addEventListener('pointerdown', stayAwake); stayAwake();
 
 /* ================================================================ turning pages: arrow keys, and a swipe that follows the finger.
    A flick turns the page, a slow drag past a quarter of the width turns it, anything less springs back. */
