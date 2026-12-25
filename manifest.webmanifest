@@ -4,7 +4,7 @@
  "id": ".",
  "start_url": ".",
  "lang": "en",
- "description": "An unofficial reference to Ableton Push 3: every control, the modes, the shortcuts and how to do things.",
+ "description": "An unofficial companion to Ableton Push 3: a finger drumming trainer, and a reference to every control, mode and shortcut.",
  "display": "standalone",
  "orientation": "any",
  "categories": [
@@ -26,6 +26,10 @@
   }
  ],
  "shortcuts": [
+  {
+   "name": "Drum",
+   "url": "./#drum"
+  },
   {
    "name": "Controls",
    "url": "./#controls"
